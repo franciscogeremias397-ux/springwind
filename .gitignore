@@ -1,0 +1,23 @@
+.DS_Store
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+coverage/
+*.log
+
+# Local environment and credentials
+.env
+.env.*
+*.local
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# WeChat DevTools local settings
+project.private.config.json
+

@@ -1,0 +1,12 @@
+<view class="report-card">
+  <view class="report-header">
+    <view class="report-title-wrap">
+      <view class="report-icon">{{icon}}</view>
+      <text class="report-title">{{title}}</text>
+    </view>
+    <text wx:if="{{tag}}" class="report-tag">{{tag}}</text>
+  </view>
+  <view class="report-content">
+    <slot></slot>
+  </view>
+</view>

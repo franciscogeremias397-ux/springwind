@@ -1,0 +1,4 @@
+<view class="chip {{selected ? 'selected' : ''}}" bindtap="handleTap">
+  <view class="chip-icon">{{icon}}</view>
+  <text class="chip-label">{{label}}</text>
+</view>

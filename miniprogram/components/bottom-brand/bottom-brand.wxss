@@ -1,0 +1,10 @@
+.bottom-brand {
+  margin: 22rpx 0 8rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 16rpx;
+  background: rgba(238, 243, 232, 0.66);
+  color: #4f684a;
+  font-size: 24rpx;
+  line-height: 1.65;
+  text-align: center;
+}

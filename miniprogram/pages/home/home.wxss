@@ -1,0 +1,125 @@
+.home-page {
+  padding-bottom: 36rpx;
+}
+
+.home-branch {
+  position: absolute;
+  top: 0;
+  right: -108rpx;
+  width: 520rpx;
+  opacity: 0.94;
+  z-index: 1;
+}
+
+.home-content {
+  padding-top: 126rpx;
+}
+
+.hero {
+  margin: 40rpx 0 36rpx;
+}
+
+.hero-title {
+  color: #4f684a;
+  font-size: 58rpx;
+  line-height: 1.42;
+  font-weight: 600;
+}
+
+.hero-title text {
+  display: block;
+}
+
+.question-card {
+  position: relative;
+  height: 236rpx;
+  padding: 28rpx 28rpx;
+  overflow: hidden;
+}
+
+.question-input {
+  width: 100%;
+  height: 154rpx;
+  color: #3d3d36;
+  font-size: 28rpx;
+  line-height: 1.65;
+}
+
+.question-placeholder {
+  color: #aaa79d;
+}
+
+.question-meta {
+  position: absolute;
+  left: 28rpx;
+  bottom: 20rpx;
+  color: #8a8a80;
+  font-size: 22rpx;
+}
+
+.question-leaf {
+  position: absolute;
+  right: 26rpx;
+  bottom: 20rpx;
+  color: rgba(127, 147, 110, 0.22);
+  font-size: 46rpx;
+  font-weight: 600;
+}
+
+.form-block {
+  margin-top: 34rpx;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18rpx;
+}
+
+.birthday-row {
+  height: 86rpx;
+  padding: 0 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.birthday-value {
+  color: #3d3d36;
+  font-size: 28rpx;
+}
+
+.birthday-placeholder {
+  color: #aaa79d;
+  font-size: 28rpx;
+}
+
+.birthday-icon {
+  width: 42rpx;
+  height: 42rpx;
+  border-radius: 21rpx;
+  background: #eef3e8;
+  color: #4f684a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+}
+
+.birthday-tip {
+  display: block;
+  margin-top: 12rpx;
+  color: #a49d90;
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
+.ask-button {
+  margin-top: 42rpx;
+  gap: 16rpx;
+}
+
+.button-mark {
+  font-size: 24rpx;
+  opacity: 0.84;
+}

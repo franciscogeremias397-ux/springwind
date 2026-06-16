@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/records/records",
+    "pages/mine/mine",
+    "pages/loading/loading",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarTitleText": "可问春风",
+    "navigationBarBackgroundColor": "#FFF9EF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFF9EF",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8A8A80",
+    "selectedColor": "#4F684A",
+    "backgroundColor": "#FFF9EF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "问春风"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "记录"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,25 @@
+<view class="page loading-page">
+  <image class="paper-bg" src="/assets/paper-texture.png" mode="aspectFill"></image>
+  <image class="loading-corner" src="/assets/blossom-branch-transparent.png" mode="widthFix"></image>
+
+  <view class="loading-content">
+    <view class="loading-copy">
+      <text class="loading-title">春风正在为你取象…</text>
+      <text class="loading-subtitle">静心片刻，答案即将浮现</text>
+    </view>
+
+    <view class="wind-ring">
+      <view class="ring-soft"></view>
+      <view class="wind-mark">
+        <text class="wind-mark-main">风</text>
+        <text class="wind-mark-sub">梅花</text>
+      </view>
+    </view>
+
+    <text wx:if="{{!hasError}}" class="loading-hint">保持内心平静，专注你的问题</text>
+    <view wx:else class="error-box">
+      <text class="error-text">{{errorText}}</text>
+      <view class="ghost-button retry-button" bindtap="handleRetry">重新问春风</view>
+    </view>
+  </view>
+</view>

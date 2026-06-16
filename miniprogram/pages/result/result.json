@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "风象结果",
+  "usingComponents": {
+    "report-card": "/components/report-card/report-card",
+    "bottom-brand": "/components/bottom-brand/bottom-brand"
+  }
+}

@@ -1,0 +1,38 @@
+<view class="page mine-page">
+  <image class="paper-bg" src="/assets/paper-texture.png" mode="aspectFill"></image>
+  <image class="mine-branch" src="/assets/blossom-branch.png" mode="widthFix"></image>
+
+  <view class="page-content mine-content">
+    <view class="profile soft-card">
+      <view class="avatar">春</view>
+      <view class="profile-main">
+        <text class="nickname">可问春风</text>
+        <text class="profile-desc">遇事不决，可问春风。</text>
+      </view>
+    </view>
+
+    <view class="stats">
+      <view class="stat-card soft-card">
+        <text class="stat-value">{{total}}</text>
+        <text class="stat-label">累计问风</text>
+      </view>
+      <view class="stat-card soft-card">
+        <text class="stat-value">{{favorite}}</text>
+        <text class="stat-label">已收藏</text>
+      </view>
+    </view>
+
+    <view class="menu soft-card">
+      <view class="menu-row" bindtap="handleAbout">
+        <text>关于可问春风</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-row" bindtap="handleDisclaimer">
+        <text>免责声明</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="mine-brand">遇事不决，可问春风。春风不语，即随本心。</view>
+  </view>
+</view>

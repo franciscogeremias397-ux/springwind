@@ -1,0 +1,75 @@
+<view class="page records-page">
+  <image class="paper-bg" src="/assets/paper-texture.png" mode="aspectFill"></image>
+  <image class="records-branch" src="/assets/blossom-branch.png" mode="widthFix"></image>
+
+  <view class="page-content records-content">
+    <view class="records-header">
+      <text class="records-title">我的记录</text>
+      <text class="records-subtitle">已保存 {{totalCount}} 次春风回应</text>
+    </view>
+
+    <view class="tabs">
+      <view
+        class="tab {{activeTab === item.value ? 'active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        bindtap="handleTab"
+      >
+        {{item.label}}
+      </view>
+    </view>
+
+    <view wx:if="{{records.length}}" class="record-list">
+      <view
+        class="record-row"
+        wx:for="{{records}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="handleOpenRecord"
+      >
+        <view class="record-icon">{{item.icon}}</view>
+        <view class="record-main">
+          <view class="record-title-line">
+            <text class="record-question">{{item.question}}</text>
+            <text class="fortune-tag {{item.levelClass}}">{{item.divination.fortuneLevel}}</text>
+          </view>
+          <text class="record-meta">{{item.category}} · {{item.formattedTime}}</text>
+          <text class="record-hex">{{item.divination.mainHexagram}} → {{item.divination.changedHexagram}}</text>
+        </view>
+        <view class="favorite-mark {{item.isFavorite ? 'active' : ''}}" catchtap="handleFavorite" data-id="{{item.id}}">藏</view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-state soft-card">
+      <text class="empty-title">还没有问过春风</text>
+      <text class="empty-copy">把当下最想确认的一件事写下来，春风会给你一份温柔而克制的参考。</text>
+      <view class="primary-button empty-button" bindtap="handleAsk">去问春风</view>
+    </view>
+
+    <view class="share-panel soft-card">
+      <view class="share-copy">
+        <text class="share-title">分享可问春风</text>
+        <text class="share-desc">遇事不决，可问春风</text>
+        <view class="ghost-button poster-button" bindtap="handlePoster">{{posterBuilding ? '生成中…' : '生成分享海报'}}</view>
+      </view>
+      <image class="poster-preview" src="/assets/share-poster.png" mode="aspectFill"></image>
+    </view>
+  </view>
+
+  <canvas canvas-id="posterCanvas" class="poster-canvas"></canvas>
+
+  <view wx:if="{{posterVisible}}" class="poster-mask" catchtap="closePoster">
+    <view class="poster-dialog" catchtap="noop">
+      <view class="poster-header">
+        <text class="poster-title">分享海报已生成</text>
+        <text class="poster-close" bindtap="closePoster">关闭</text>
+      </view>
+      <image class="poster-image" src="{{posterPath}}" mode="widthFix" bindtap="previewPoster"></image>
+      <view class="poster-actions">
+        <view class="ghost-button poster-action" bindtap="previewPoster">预览大图</view>
+        <view class="primary-button poster-action primary" bindtap="savePoster">保存到相册</view>
+      </view>
+    </view>
+  </view>
+</view>

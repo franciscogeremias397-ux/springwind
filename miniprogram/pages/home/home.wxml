@@ -1,0 +1,58 @@
+<view class="page home-page">
+  <image class="paper-bg" src="/assets/paper-texture.png" mode="aspectFill"></image>
+  <image class="home-branch" src="/assets/blossom-branch.png" mode="widthFix"></image>
+
+  <view class="page-content home-content">
+    <view class="hero">
+      <view class="hero-title">
+        <text>遇事不决，</text>
+        <text>可问春风。</text>
+      </view>
+    </view>
+
+    <view class="question-card soft-card">
+      <textarea
+        class="question-input"
+        value="{{question}}"
+        maxlength="200"
+        auto-height="{{false}}"
+        placeholder="你想问春风什么呢？"
+        placeholder-class="question-placeholder"
+        bindinput="onQuestionInput"
+      />
+      <view class="question-meta">{{question.length}}/200</view>
+      <view class="question-leaf">春风</view>
+    </view>
+
+    <view class="form-block">
+      <view class="section-label">选择类别 <text class="muted">（必选）</text></view>
+      <view class="category-grid">
+        <category-chip
+          wx:for="{{categories}}"
+          wx:key="value"
+          label="{{item.label}}"
+          value="{{item.value}}"
+          icon="{{item.icon}}"
+          selected="{{item.value === category}}"
+          bind:select="onCategorySelect"
+        />
+      </view>
+    </view>
+
+    <view class="form-block">
+      <view class="section-label">生日信息 <text class="muted">（可选，助于星座参考）</text></view>
+      <picker mode="date" value="{{birthDate}}" bindchange="onBirthdayChange">
+        <view class="birthday-row soft-card">
+          <text class="{{birthDate ? 'birthday-value' : 'birthday-placeholder'}}">{{birthDate || '选择出生日期'}}</text>
+          <text class="birthday-icon">日</text>
+        </view>
+      </picker>
+      <text class="birthday-tip">填写生日可生成星座参考，不影响起风结果</text>
+    </view>
+
+    <view class="primary-button ask-button" bindtap="handleAsk">
+      <text class="button-mark">叶</text>
+      <text>问春风</text>
+    </view>
+  </view>
+</view>

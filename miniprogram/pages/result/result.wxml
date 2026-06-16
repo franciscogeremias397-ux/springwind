@@ -1,0 +1,72 @@
+<view class="page result-page">
+  <image class="paper-bg" src="/assets/paper-texture.png" mode="aspectFill"></image>
+  <image class="result-branch" src="/assets/blossom-branch.png" mode="widthFix"></image>
+
+  <view wx:if="{{record}}" class="page-content result-content">
+    <view class="result-header">
+      <text class="result-title">风象结果</text>
+      <text class="result-question">{{record.question}}</text>
+    </view>
+
+    <report-card title="春风一语" icon="风">
+      <text>{{record.report.oneSentence}}</text>
+    </report-card>
+
+    <report-card title="本次起风" icon="风">
+      <view class="wind-pair">
+        <view class="wind-item">
+          <text class="wind-label">本风</text>
+          <text class="wind-name">{{record.divination.mainHexagram}}</text>
+        </view>
+        <text class="wind-arrow">→</text>
+        <view class="wind-item">
+          <text class="wind-label">变风</text>
+          <text class="wind-name">{{record.divination.changedHexagram}}</text>
+        </view>
+      </view>
+
+      <view class="detail-list">
+        <view class="detail-row" wx:for="{{divinationRows}}" wx:key="label">
+          <text class="detail-label">{{item.label}}</text>
+          <text class="detail-value">{{item.value}}</text>
+        </view>
+      </view>
+    </report-card>
+
+    <report-card title="风象结果" icon="势" tag="{{record.divination.fortuneLevel}}">
+      <text>当前评分 {{record.divination.fortuneScore}}。{{record.divination.tiYongRelation}}，{{record.divination.seasonAnalysis}}。此结果用于启发，不替你做最终决定。</text>
+    </report-card>
+
+    <report-card title="风象详解" icon="解">
+      <text>{{record.report.hexagramAnalysis}}</text>
+    </report-card>
+
+    <report-card wx:if="{{hasZodiac}}" title="星座参考" icon="星">
+      <text>{{record.report.zodiacAnalysis}}</text>
+    </report-card>
+
+    <report-card title="现实分析" icon="实">
+      <text>{{record.report.realityAnalysis}}</text>
+    </report-card>
+
+    <report-card title="综合建议" icon="议">
+      <view class="advice-list">
+        <view class="advice-item" wx:for="{{record.report.finalAdviceItems}}" wx:key="index">
+          <text class="advice-index">{{index + 1}}</text>
+          <text class="advice-text">{{item}}</text>
+        </view>
+      </view>
+    </report-card>
+
+    <view wx:if="{{record.report.riskNotice}}" class="risk-notice">
+      <text>{{record.report.riskNotice}}</text>
+    </view>
+
+    <bottom-brand />
+
+    <view class="result-actions">
+      <view class="ghost-button save-action" bindtap="handleSave">{{record.isSaved ? '已保存' : '保存报告'}}</view>
+      <button class="share-action" open-type="share">分享报告</button>
+    </view>
+  </view>
+</view>

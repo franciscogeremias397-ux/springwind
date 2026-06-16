@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "可问春风",
+  "usingComponents": {
+    "category-chip": "/components/category-chip/category-chip"
+  }
+}
